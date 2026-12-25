@@ -12,23 +12,36 @@
     body { font-family: 'Hind Siliguri', sans-serif; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex items-center justify-center p-4">
-  <div class="max-w-lg w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center">
-    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xl mx-auto mb-4">
+<body class="bg-[#fbf5ee] text-slate-800 min-h-screen flex items-center justify-center p-4">
+  <div class="max-w-lg w-full bg-white rounded-3xl border border-[#edd5c2] shadow-sm p-6 sm:p-8 text-center space-y-4">
+    <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-700 border border-orange-200 flex items-center justify-center font-bold text-lg mx-auto">
       API
     </div>
-    <h1 class="text-xl font-bold text-slate-900 mb-2">Firebase & Google Sheet API কনফিগারেশন</h1>
-    <p class="text-sm text-slate-600 leading-relaxed mb-4">
-      এই ফাইলটিতে <strong>priyonobi.booeb.com</strong>-এর Firebase Realtime Database এবং Google Sheets Web App URL রাখা হয়েছে। আসল তথ্য বসাতে এই ফাইলের নিচের <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">&lt;script&gt;</code> অংশটি এডিট করুন।
+    <h1 class="text-xl font-bold text-slate-900">Firebase & Google Sheet API কনফিগারেশন</h1>
+    <p class="text-sm text-slate-600 leading-relaxed">
+      এই ফাইলটি <strong>index.html</strong>-এর সাথে সিঙ্ক করা আছে। অর্ডার এলে ইউনিক <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">orderId</code>-সহ Firebase Realtime Database ও Google Sheets-এ ডাটা পাঠানো হয়।
     </p>
-    <a href="index.html" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+    <div class="text-left text-xs bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1 text-slate-700">
+      <p><strong>Project:</strong> priyonabi-booeb</p>
+      <p><strong>Realtime DB:</strong> priyonabi-booeb-default-rtdb.firebaseio.com</p>
+      <p><strong>Google Sheet Webhook:</strong> Configured</p>
+    </div>
+    <a href="index.html" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-orange-700 hover:bg-orange-800 text-white text-sm font-semibold transition">
       মূল পেজে ফিরুন
     </a>
   </div>
 
   <!-- Firebase Realtime Database ও Google Sheet কনফিগারেশন -->
   <script>
-    window.PRIYONOBI_API_CONFIG = {
+    window.PRIYONOBI_API_CONFIG = Object.freeze({
+      version: "2.0.0",
+      site: "priyonobi.booeb.com",
+      pricing: {
+        unitPrice: 1680,
+        dhakaDelivery: 60,
+        outsideDhakaBase: 100,
+        extraBookDelivery: 20
+      },
       firebaseConfig: {
         apiKey: "AIzaSyAq5sqqRZOkoZOphYp54N3tbA-p866cQEs",
         authDomain: "priyonabi-booeb.firebaseapp.com",
@@ -39,7 +52,7 @@
         appId: "1:184932334390:web:7b979e28e0b4e167399197"
       },
       googleSheetWebhookUrl: "https://script.google.com/macros/s/AKfycbyltoL9f0HxQ2nBPhxJITfi6yjYodxVANNt2ttqVJD4hwLpWBoAFVBYpv5sMwzbqyeqow/exec"
-    };
+    });
   </script>
 </body>
 </html>
