@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Firebase API Config | priyonobi.booeb.com</title>
+  <title>API Config | priyonobi.booeb.com</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -17,24 +17,23 @@
     <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-700 border border-orange-200 flex items-center justify-center font-bold text-lg mx-auto">
       API
     </div>
-    <h1 class="text-xl font-bold text-slate-900">Firebase & Google Sheet API কনফিগারেশন</h1>
+    <h1 class="text-xl font-bold text-slate-900">Google Sheet & WhatsApp কনফিগারেশন</h1>
     <p class="text-sm text-slate-600 leading-relaxed">
-      এই ফাইলটি <strong>index.html</strong>-এর সাথে সিঙ্ক করা আছে। অর্ডার এলে ইউনিক <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">orderId</code>-সহ Firebase Realtime Database ও Google Sheets-এ ডাটা পাঠানো হয়।
+      এই ফাইলটি <strong>index.html</strong>-এর সাথে সিঙ্ক করা আছে। অর্ডার এলে ইউনিক <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">orderId</code>-সহ Google Sheets-এ ডাটা পাঠানো হয় এবং WhatsApp লিংক তৈরি হয়।
     </p>
     <div class="text-left text-xs bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1 text-slate-700">
-      <p><strong>Project:</strong> priyonabi-booeb</p>
-      <p><strong>Realtime DB:</strong> priyonabi-booeb-default-rtdb.firebaseio.com</p>
-      <p><strong>Google Sheet Webhook:</strong> Configured</p>
+      <p><strong>Site:</strong> priyonobi.booeb.com</p>
+      <p><strong>Database:</strong> Firebase removed (Google Sheets only)</p>
+      <p><strong>WhatsApp:</strong> https://wa.me/message/QSUBB4AVML3RB1</p>
     </div>
     <a href="index.html" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-orange-700 hover:bg-orange-800 text-white text-sm font-semibold transition">
       মূল পেজে ফিরুন
     </a>
   </div>
 
-  <!-- Firebase Realtime Database ও Google Sheet কনফিগারেশন -->
   <script>
     window.PRIYONOBI_API_CONFIG = Object.freeze({
-      version: "2.0.0",
+      version: "3.0.0",
       site: "priyonobi.booeb.com",
       pricing: {
         unitPrice: 1680,
@@ -42,16 +41,8 @@
         outsideDhakaBase: 100,
         extraBookDelivery: 20
       },
-      firebaseConfig: {
-        apiKey: "AIzaSyAq5sqqRZOkoZOphYp54N3tbA-p866cQEs",
-        authDomain: "priyonabi-booeb.firebaseapp.com",
-        databaseURL: "https://priyonabi-booeb-default-rtdb.firebaseio.com",
-        projectId: "priyonabi-booeb",
-        storageBucket: "priyonabi-booeb.firebasestorage.app",
-        messagingSenderId: "184932334390",
-        appId: "1:184932334390:web:7b979e28e0b4e167399197"
-      },
-      googleSheetWebhookUrl: "https://script.google.com/macros/s/AKfycbzmj1Wl3xq_Vce4XWS8jJcp4Pa2qKvCWD14M8xfCrlTk133TgAzwOVg6547wsIMVC7qJg/exec"
+      whatsappUrl: "https://wa.me/message/QSUBB4AVML3RB1",
+      googleSheetWebhookUrl: "https://script.google.com/macros/s/AKfycbyltoL9f0HxQ2nBPhxJITfi6yjYodxVANNt2ttqVJD4hwLpWBoAFVBYpv5sMwzbqyeqow/exec"
     });
   </script>
 </body>
