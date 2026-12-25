@@ -152,7 +152,7 @@
       </p>
     </section>
 
-    <!-- Order Form (Right below Offer Box) -->
+    <!-- Order Form -->
     <section id="order" class="surface-panel rounded-3xl p-6 sm:p-9 shadow-warm space-y-6">
       <div class="text-center">
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">অর্ডার করতে নিচের তথ্যগুলো দিন</h2>
@@ -483,20 +483,6 @@
     </div>
   </footer>
 
-  <!-- Modal -->
-  <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border border-[#edd5c2]">
-      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold mx-auto mb-4">✓</div>
-      <h3 class="text-xl font-bold text-slate-900 mb-2">অর্ডার সম্পন্ন হয়েছে</h3>
-      <p id="orderIdText" class="text-xs font-bold text-orange-700 mb-2"></p>
-      <p class="text-sm text-slate-700 mb-5">আলহামদুলিল্লাহ! আপনার অর্ডারটি গ্রহণ করা হয়েছে। শীঘ্রই আমরা ফোন করে কনফার্ম করব।</p>
-      <a id="whatsappOrderLink" href="https://wa.me/message/QSUBB4AVML3RB1" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold mb-3 transition">
-        হোয়াটসঅ্যাপে অর্ডার পাঠান
-      </a>
-      <button type="button" id="closeModalBtn" class="gold-btn w-full py-3 rounded-xl font-bold">ঠিক আছে</button>
-    </div>
-  </div>
-
   <script type="module">
     const FALLBACK_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyltoL9f0HxQ2nBPhxJITfi6yjYodxVANNt2ttqVJD4hwLpWBoAFVBYpv5sMwzbqyeqow/exec";
     let WHATSAPP_URL = "https://wa.me/message/QSUBB4AVML3RB1";
@@ -757,7 +743,6 @@
     const phoneInput = document.getElementById("customerPhone");
     const addressInput = document.getElementById("addressInput");
     const formError = document.getElementById("formError");
-    const modal = document.getElementById("confirmationModal");
 
     const validateName = (v) => {
       const c = String(v || "").replace(/\s+/g, " ").trim();
@@ -799,11 +784,6 @@
       applyHint(addressInput, "addressHint", validateAddress(addressInput.value));
     });
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    });
-
     document.getElementById("orderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       formError.classList.add("hidden");
@@ -822,9 +802,7 @@
       }
 
       const totals = calculateTotals();
-      const orderId = `PN-${Date.now().toString(36).toUpperCase()}`;
       const payload = {
-        orderId,
         source: "priyonobi.booeb.com",
         status: "Pending",
         createdAt: new Date().toLocaleString("bn-BD", { timeZone: "Asia/Dhaka" }),
@@ -851,28 +829,13 @@
             body: JSON.stringify(payload)
           });
         }
-        document.getElementById("orderIdText").textContent = `অর্ডার কোড: ${orderId}`;
-        const msgText =
-          `অর্ডার কোড: ${orderId}\n` +
-          `বই: এ আমার প্রিয় নবি সা. × ${payload.quantity}টি\n` +
-          `নাম: ${payload.name}\n` +
-          `ফোন: ${payload.phone}\n` +
-          `জেলা: ${payload.district}, থানা: ${payload.thana}\n` +
-          `ঠিকানা: ${payload.address}\n` +
-          `সাবটোটাল: ৳${payload.subtotal}\n` +
-          `ডেলিভারি: ৳${payload.deliveryCharge}\n` +
-          `সর্বমোট: ৳${payload.total}\n` +
-          `পেমেন্ট: ক্যাশ অন ডেলিভারি\n` +
-          `ট্র্যাক লিংক: https://priyonobi.booeb.com/thanks.html?o=${encodeURIComponent(orderId)}`;
-        const msg = encodeURIComponent(msgText);
-        const waBase = WHATSAPP_URL.replace(/\?.*$/, "");
-        document.getElementById("whatsappOrderLink").href = `${waBase}?text=${msg}`;
+
         try {
           sessionStorage.setItem("lastPriyonobiOrder", JSON.stringify(payload));
           localStorage.setItem("lastPriyonobiOrder", JSON.stringify(payload));
-          sessionStorage.setItem("lastPriyonobiWaText", msgText);
         } catch (_) {}
-        window.location.href = `thanks.html?o=${encodeURIComponent(orderId)}`;
+
+        window.location.href = "thanks.html";
         return;
       } catch (err) {
         formError.textContent = "অর্ডার পাঠাতে সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।";
