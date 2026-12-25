@@ -642,11 +642,26 @@
     </div>
   </div>
 
-  <!-- Firebase Realtime Database v10.12.2 Modular SDK Integration -->
-    <script type="module">
-      
-        // api.html থেকে স্বয়ংক্রিয়ভাবে API কনফিগারেশন লোড করার ফাংশন
-      
+                <!-- Firebase Realtime Database v10.12.2 Modular SDK Integration -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // ডিফল্ট কনফিগারেশন (api.html থেকে লোড না হলে এটি ব্যবহার হবে)
+    let firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_AUTH_DOMAIN",
+      databaseURL: "YOUR_DATABASE_URL",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    // আপনার Google Apps Script Web App URL নিচে বসান
+    let GOOGLE_SHEET_WEBHOOK_URL = "YOUR_GOOGLE_SHEET_WEB_APP_URL";
+
+    // api.html থেকে স্বয়ংক্রিয়ভাবে API কনফিগারেশন লোড করার ফাংশন
     async function loadApiConfigFromHtml() {
       try {
         const res = await fetch("api.html", { cache: "no-store" });
@@ -667,7 +682,6 @@
     }
 
     await loadApiConfigFromHtml();
-;
 
     const isFirebaseConfigured =
       typeof firebaseConfig.databaseURL === "string" &&
@@ -987,7 +1001,7 @@
     });
 
     // Initial calculation on load
-    calculateTotals()
-   </script>
+    calculateTotals();
+  </script>
 </body>
 </html>
