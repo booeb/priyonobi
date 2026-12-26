@@ -3,81 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শর্তাবলি | priyonobi.booeb.com</title>
+  <title>জাযাকাল্লাহু খাইরান! আপনার অর্ডার পেয়েছি | priyonobi.booeb.com</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Hind Siliguri', sans-serif; }
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: #fbf5ee;
+      color: #1f2937;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2 text-lg sm:text-xl font-bold text-slate-900">
-        <svg class="w-9 h-9 rounded-xl shadow-sm" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="priyonobiLogoTerms" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#2563EB" />
-              <stop offset="100%" stop-color="#14B8A6" />
-            </linearGradient>
-          </defs>
-          <rect width="44" height="44" rx="12" fill="url(#priyonobiLogoTerms)" />
-          <circle cx="35" cy="9" r="4" fill="#F59E0B" />
-          <path d="M15 32V12H24.5C28.3 12 31 14.4 31 18.1C31 21.8 28.3 24.2 24.5 24.2H19.6V32H15ZM19.6 20.5H24.1C25.8 20.5 26.8 19.6 26.8 18.1C26.8 16.6 25.8 15.7 24.1 15.7H19.6V20.5Z" fill="#FFFFFF" />
-        </svg>
-        <span>priyonobi<span class="text-blue-600">.booeb.com</span></span>
-      </a>
-      <a href="index.html#order" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition">
-        অর্ডার পেজে ফিরুন
-      </a>
+<body class="min-h-screen flex flex-col justify-between bg-[#fbf5ee] text-[#1f2937] px-4 py-10">
+  <main class="max-w-xl w-full mx-auto flex-1 flex flex-col items-center justify-center text-center space-y-5">
+    <!-- Checkmark Circle -->
+    <div class="w-16 h-16 rounded-full bg-[#c2410c] text-white flex items-center justify-center shadow-md">
+      <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 13l4 4L19 7" />
+      </svg>
     </div>
-  </header>
 
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-    <article class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm space-y-6">
-      <div class="border-b border-slate-100 pb-5">
-        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-2">
-          priyonobi.booeb.com
-        </span>
-        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">শর্তাবলি (Terms & Conditions)</h1>
-        <p class="text-sm text-slate-500 mt-1">সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬</p>
+    <!-- Heading & Subtitle -->
+    <div class="space-y-1.5">
+      <h1 class="text-2xl sm:text-4xl font-bold text-slate-900">
+        জাযাকাল্লাহু খাইরান! আপনার অর্ডার পেয়েছি
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600">
+        ইন শা আল্লাহ, <strong>৩ দিনের মধ্যে</strong> আপনার ঠিকানায় বইটি পৌঁছে যাবে। আমরা শিগগিরই ফোন করে অর্ডারটি কনফার্ম করব।
+      </p>
+    </div>
+
+    <!-- Order Summary Card -->
+    <section class="w-full bg-[#fffaf5] rounded-2xl border border-[#e6dfd5] p-5 sm:p-6 text-left shadow-sm space-y-3">
+      <p class="text-base sm:text-lg font-bold text-slate-900">অর্ডারের বিবরণ</p>
+
+      <div class="space-y-2 text-sm text-slate-800">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#e6dfd5]">
+          <span id="itemLabel">এ আমার প্রিয় নবি সা. × ১</span>
+          <span id="subtotalText" class="font-medium">৳১,৬৮০</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <span>Delivery</span>
+          <span id="deliveryText" class="font-medium">৳৬০</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1 text-base font-bold text-slate-900">
+          <span>Total</span>
+          <span id="totalText">৳১,৭৪০</span>
+        </div>
       </div>
 
-      <p class="leading-relaxed">
-        <strong>priyonobi.booeb.com</strong> থেকে <strong>“এ আমার প্রিয় নবি ﷺ”</strong> বইটি অর্ডার করার মাধ্যমে আপনি নিচের শর্তাবলিতে সম্মত হচ্ছেন:
-      </p>
+      <div class="pt-2 text-xs sm:text-sm text-slate-600 space-y-0.5 leading-relaxed">
+        <p id="customerMeta">Pay on delivery</p>
+        <p id="addressMeta">—</p>
+      </div>
+    </section>
 
-      <section class="space-y-2">
-        <h2 class="text-xl font-bold text-slate-900">মূল্য ও ডেলিভারি চার্জ</h2>
-        <p class="leading-relaxed text-slate-700">
-          অফার অনুযায়ী বইয়ের নির্ধারিত মূল্য প্রযোজ্য হবে। ডেলিভারি চার্জ ঢাকার ভেতরে <strong>৳৬০</strong> এবং ঢাকার বাইরে <strong>৳১০০</strong>।
-        </p>
-      </section>
+    <!-- WhatsApp Message Roadmap -->
+    <section class="w-full bg-white rounded-2xl border border-[#edd5c2] p-5 text-left shadow-sm space-y-3">
+      <p class="text-sm font-bold text-slate-900">পরবর্তী ধাপ (হোয়াটসঅ্যাপ মেসেজ রোডম্যাপ)</p>
+      <div class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+        <div class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">১</span>
+          <span>নিচের <strong>হোয়াটসঅ্যাপে মেসেজ পাঠান</strong> বাটনে ক্লিক করুন (আপনার ডিটেইলস অটো কপি হয়ে যাবে)।</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">২</span>
+          <span>হোয়াটসঅ্যাপ ওপেন হলে মেসেজটি পাঠিয়ে দিন। আমাদের প্রতিনিধি আপনাকে কনফার্মেশন ও ম্যানুয়াল অর্ডার আইডি দিয়ে দেবেন।</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-orange-700 text-white text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">৩</span>
+          <span>ইন শা আল্লাহ <strong>৩ দিনের মধ্যে</strong> বইটি আপনার হাতে পৌঁছে যাবে। বই দেখে টাকা পরিশোধ করুন।</span>
+        </div>
+      </div>
+    </section>
 
-      <section class="space-y-2">
-        <h2 class="text-xl font-bold text-slate-900">অর্ডার কনফার্মেশন ও বাতিলকরণ</h2>
-        <p class="leading-relaxed text-slate-700">
-          ফর্ম জমা দেওয়ার পর আমাদের প্রতিনিধি ফোন করে অর্ডার নিশ্চিত করবেন। ভুয়া বা অসম্পূর্ণ তথ্য থাকলে অর্ডার বাতিল হতে পারে।
-        </p>
-      </section>
-
-      <section class="space-y-2">
-        <h2 class="text-xl font-bold text-slate-900">বদলে দেওয়া ও রিটার্ন (৭ দিনের গ্যারান্টি)</h2>
-        <p class="leading-relaxed text-slate-700">
-          প্রিন্টিং ত্রুটি, বাঁধাই সমস্যা বা ভুল বই পৌঁছালে ডেলিভারি পাওয়ার ৭ দিনের মধ্যে বদলে নেওয়ার অনুরোধ করতে পারবেন।
-        </p>
-      </section>
-    </article>
+    <!-- Actions -->
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+      <a id="whatsappBtn" href="https://wa.me/message/QSUBB4AVML3RB1" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-sm">
+        হোয়াটসঅ্যাপে মেসেজ পাঠান
+      </a>
+      <button type="button" id="copyMsgBtn" class="px-5 py-3 rounded-xl bg-white hover:bg-orange-50 border border-[#edd5c2] text-slate-800 text-sm font-bold transition">
+        মেসেজ কপি করুন
+      </button>
+      <a href="index.html" class="px-5 py-3 rounded-xl bg-white hover:bg-orange-50 border border-[#edd5c2] text-slate-800 text-sm font-bold transition">
+        মূল পেজে ফিরুন
+      </a>
+    </div>
+    <p id="waCopyNotice" class="hidden text-xs font-semibold text-emerald-700">
+      ✓ সুন্দর ফরম্যাটে অর্ডারের বিবরণ কপি হয়েছে—হোয়াটসঅ্যাপে পেস্ট করে পাঠিয়ে দিন।
+    </p>
   </main>
 
-  <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center text-sm text-slate-600">
-    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-6">
-      <a href="index.html" class="hover:text-blue-600">হোম</a>
-      <a href="privacy.html" class="hover:text-blue-600">প্রাইভেসি পলিসি</a>
-      <a href="data-deletion.html" class="hover:text-blue-600">ডাটা ডিলিশন</a>
+  <!-- Footer -->
+  <footer class="pt-10 pb-2 text-center text-xs text-slate-500 space-y-2">
+    <p>© 2026 priyonobi.booeb.com</p>
+    <div class="flex flex-wrap items-center justify-center gap-4 underline underline-offset-2">
+      <a href="privacy.html" class="hover:text-orange-700">প্রাইভেসি পলিসি</a>
+      <a href="terms.html" class="hover:text-orange-700">শর্তাবলি</a>
+      <a href="data-deletion.html" class="hover:text-orange-700">তথ্য মুছে ফেলার নিয়ম</a>
     </div>
   </footer>
+
+  <script>
+    const toBn = (n) => Number(n || 0).toLocaleString("en-US").replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+
+    let order = null;
+    try {
+      const saved = sessionStorage.getItem("lastPriyonobiOrder") || localStorage.getItem("lastPriyonobiOrder");
+      if (saved) order = JSON.parse(saved);
+    } catch (_) {}
+
+    let waText =
+      "আসসালামু আলাইকুম!\n" +
+      "আমি \"এ আমার প্রিয় নবি সা.\" বইটি অর্ডার করেছি।\n" +
+      "অনুগ্রহ করে অর্ডারটি কনফার্ম করে দিন। ইন শা আল্লাহ ৩ দিনের মধ্যে বইটি পাব বলে আশা করছি।";
+
+    if (order) {
+      document.getElementById("itemLabel").textContent = `এ আমার প্রিয় নবি সা. × ${toBn(order.quantity)}`;
+      document.getElementById("subtotalText").textContent = `৳${toBn(order.subtotal)}`;
+      document.getElementById("deliveryText").textContent = `৳${toBn(order.deliveryCharge)}`;
+      document.getElementById("totalText").textContent = `৳${toBn(order.total)}`;
+      document.getElementById("customerMeta").textContent = `Pay on delivery · ${order.name}, ${order.phone}`;
+      const zoneText = order.district === "ঢাকা" ? "Inside Dhaka" : "Outside Dhaka";
+      document.getElementById("addressMeta").textContent = `${order.address}, ${order.thana}, ${order.district}, ${zoneText}`;
+
+      waText =
+        `আসসালামু আলাইকুম! 🌸\n` +
+        `আমি priyonobi.booeb.com থেকে বই অর্ডার করেছি।\n\n` +
+        `📚 বই: এ আমার প্রিয় নবি সা. × ${toBn(order.quantity)}টি\n` +
+        `👤 নাম: ${order.name}\n` +
+        `📞 মোবাইল: ${order.phone}\n` +
+        `📍 ঠিকানা: ${order.address}, ${order.thana}, ${order.district}\n` +
+        `💰 সাবটোটাল: ৳${toBn(order.subtotal)}\n` +
+        `🚚 ডেলিভারি: ৳${toBn(order.deliveryCharge)}\n` +
+        `✅ সর্বমোট: ৳${toBn(order.total)} (ক্যাশ অন ডেলিভারি)\n\n` +
+        `ইন শা আল্লাহ ৩ দিনের মধ্যে বইটি হাতে পাব বলে আশা করছি।\n` +
+        `অর্ডার কনফার্মেশন ও অর্ডার আইডির জন্য অপেক্ষা করছি। জাযাকাল্লাহু খাইরান!`;
+    }
+
+    const copyToClipboard = () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(waText).then(() => {
+          document.getElementById("waCopyNotice").classList.remove("hidden");
+        }).catch(() => {});
+      }
+    };
+
+    const waBtn = document.getElementById("whatsappBtn");
+    let waPhone = "8801847665321";
+    let waShortUrl = "https://wa.me/message/QSUBB4AVML3RB1";
+
+    // api.html থেকে সরাসরি WhatsApp নম্বর (whatsappPhone) লোড করে
+    // https://api.whatsapp.com/send?phone=...&text=... তৈরি করা (যাতে মেসেজ অটো ফিল হয়)
+    const buildWhatsAppUrl = () => {
+      const cleanPhone = String(waPhone || "").replace(/\D/g, "");
+      if (cleanPhone.length >= 11) {
+        const finalPhone = cleanPhone.startsWith("880") ? cleanPhone : `880${cleanPhone.replace(/^0/, "")}`;
+        return `https://api.whatsapp.com/send?phone=${finalPhone}&text=${encodeURIComponent(waText)}`;
+      }
+      return `${waShortUrl}?text=${encodeURIComponent(waText)}`;
+    };
+
+    waBtn.href = buildWhatsAppUrl();
+    waBtn.addEventListener("click", copyToClipboard);
+    document.getElementById("copyMsgBtn").addEventListener("click", copyToClipboard);
+
+    fetch("api.html", { cache: "no-store" })
+      .then((res) => (res.ok ? res.text() : ""))
+      .then((htmlText) => {
+        const match = htmlText.match(/window\.PRIYONOBI_API_CONFIG\s*=\s*(\{[\s\S]*?\});/);
+        if (match) {
+          const parsed = new Function(`return (${match[1]});`)();
+          if (parsed?.whatsappPhone) waPhone = parsed.whatsappPhone;
+          if (parsed?.whatsappUrl) waShortUrl = parsed.whatsappUrl;
+          waBtn.href = buildWhatsAppUrl();
+        }
+      })
+      .catch(() => {});
+  </script>
 </body>
 </html>
