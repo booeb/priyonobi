@@ -141,7 +141,7 @@
         `💰 সাবটোটাল: ৳${toBn(order.subtotal)}\n` +
         `🚚 ডেলিভারি: ৳${toBn(order.deliveryCharge)}\n` +
         `✅ সর্বমোট: ৳${toBn(order.total)} (ক্যাশ অন ডেলিভারি)\n\n` +
-        `ইন শা আল্লাহ ৩ দিনের মধ্যে বইটি আপনার হাতে পৌঁছে যাবে।\n` +
+        `ইন শা আল্লাহ ৩ দিনের মধ্যে বইটি হাতে পাব বলে আশা করছি।\n` +
         `অর্ডার কনফার্মেশন ও অর্ডার আইডির জন্য অপেক্ষা করছি। জাযাকাল্লাহু খাইরান!`;
     }
 
@@ -154,9 +154,36 @@
     };
 
     const waBtn = document.getElementById("whatsappBtn");
-    waBtn.href = `https://wa.me/message/QSUBB4AVML3RB1?text=${encodeURIComponent(waText)}`;
-    waBtn.addEventListener("click", copyToClipboard);
+    let waPhone = "8801847665321";
+    let waShortUrl = "https://wa.me/message/QSUBB4AVML3RB1";
+
+    // ফেসবুক অ্যাডের মতো সরাসরি wa.me/<phone>?text=<encoded_text> ব্যবহার করা
+    // যাতে ক্লিক করার সাথে সাথেই WhatsApp মেসেজ বক্সে লেখাটি অটোমেটিক বসে যায়
+    const buildWhatsAppUrl = () => {
+      const cleanPhone = String(waPhone || "").replace(/\D/g, "");
+      if (cleanPhone.length >= 11) {
+        const finalPhone = cleanPhone.startsWith("880") ? cleanPhone : `880${cleanPhone.replace(/^0/, "")}`;
+        return `https://wa.me/${finalPhone}?text=${encodeURIComponent(waText)}`;
+      }
+      return `${waShortUrl}?text=${encodeURIComponent(waText)}`;
+    };
+
+    waBtn.href = buildWhatsAppUrl();
+    // শুধু "মেসেজ কপি করুন" বাটনে কপি ইভেন্ট রাখা হলো, যাতে wa.me লিংক কোনো বাধা ছাড়াই ওপেন হয়
     document.getElementById("copyMsgBtn").addEventListener("click", copyToClipboard);
+
+    fetch("api.html", { cache: "no-store" })
+      .then((res) => (res.ok ? res.text() : ""))
+      .then((htmlText) => {
+        const match = htmlText.match(/window\.PRIYONOBI_API_CONFIG\s*=\s*(\{[\s\S]*?\});/);
+        if (match) {
+          const parsed = new Function(`return (${match[1]});`)();
+          if (parsed?.whatsappPhone) waPhone = parsed.whatsappPhone;
+          if (parsed?.whatsappUrl) waShortUrl = parsed.whatsappUrl;
+          waBtn.href = buildWhatsAppUrl();
+        }
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
